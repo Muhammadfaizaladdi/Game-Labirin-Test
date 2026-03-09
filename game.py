@@ -137,19 +137,16 @@ final_sprite = GameSprite('pac-1.png', win_width - 85, win_height - 100, 80, 80)
 
 monster1 = Enemy('cyborg.png', win_width - 80, 150, 80, 80, 5)
 monster2 = Enemy('cyborg.png', win_width - 80, 230, 80, 80, 5)
+monster3 = Enemy('cyborg.png', win_width - 80, 310, 80, 80, 5)
 #adding a monster to the group
 monsters.add(monster1)
 monsters.add(monster2)
+monsters.add(monster3)
 
-
-#the variable responsible for how the game has ended
 finish = False
-#game loop
 run = True
 while run:
- #the loop is triggered every 0.05 seconds
  time.delay(50)
-  #iterating through all the events that could have happened
  for e in event.get():
       if e.type == QUIT:
           run = False
@@ -215,6 +212,7 @@ while run:
 
      if sprite.collide_rect(packman, final_sprite):
          finish = True
+         print("Goodby")
          img = image.load('thumb.jpg')
          window.fill((255, 255, 255))
          window.blit(transform.scale(img, (win_width, win_height)), (0, 0))
